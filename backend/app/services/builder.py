@@ -29,12 +29,12 @@ def parse_date(text: str) -> date:
     t = text.strip()
     if re.match(r"\d{4}-\d{2}-\d{2}", t):
         t = t[:10]
-        for fmt in DATE_FORMATS:
-            try:
-                return datetime.striptime(t, fmt).date()
-            except ValueError:
-                pass
-        raise ValueError(f"unrecognised date: {text!r}")
+    for fmt in DATE_FORMATS:
+        try:
+            return datetime.strptime(t, fmt).date()
+        except ValueError:
+            pass
+    raise ValueError(f"unrecognised date: {text!r}")
 
 def build_invoices(df: pd.DataFrame, mapping: MappingResult) -> BuildResult:
     result = BuildResult()
@@ -46,7 +46,7 @@ def build_invoices(df: pd.DataFrame, mapping: MappingResult) -> BuildResult:
     groups: dict[tuple[str, str], list[int]] = defaultdict(list)
 
     for i in df.index:
-        number, vendor = df.at[i, col["invoice number"]], df.at[i, col["vendor"]]
+        number, vendor = df.at[i, col["invoice_number"]], df.at[i, col["vendor"]]
 
         if not number or not vendor:
             result.errors.append(f"Row {i+2}: missing invoice number or vendor")
@@ -54,10 +54,10 @@ def build_invoices(df: pd.DataFrame, mapping: MappingResult) -> BuildResult:
 
         groups[(number, vendor)].append(i)
 
-    for (number, vendor), idxs in group.items():
+    for (number, vendor), idxs in groups.items():
         try:
             date = {parse_date(df.at[i, col["date"]]) for i in idxs}
-            if len(dates) > 1:
+            if len(date) > 1:
                 raise ValueError("rows disagree on the date")
 
             totals = set()
@@ -79,7 +79,7 @@ def build_invoices(df: pd.DataFrame, mapping: MappingResult) -> BuildResult:
             invoice = InvoiceIn(
                 invoice_number = number,
                 vendor_name =vendor,
-                invoice_date=dates.pop(),
+                invoice_date=date.pop(),
                 stated_total = totals.pop() if totals else None,
                 items = items,
             )

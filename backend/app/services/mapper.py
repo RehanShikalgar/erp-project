@@ -42,7 +42,7 @@ def score(column: str, field: str) ->float:
 def map_columns(columns: list[str]) -> MappingResult:
     pairs = sorted(((score(c, f), f, c) for c in columns for f in SYNONYMS), reverse = True)
 
-    matches: dict[ste, Match] = {}
+    matches: dict[str, Match] = {}
     used: set[str] = set()
 
     for s, f, c in pairs:
@@ -55,7 +55,7 @@ def map_columns(columns: list[str]) -> MappingResult:
         matches[f] = Match(f, c, round(s, 2))
         used.add(c)
 
-        missing = [f for f in REQUIRED if f not in matches]
-        unused = [c for c in columns if c not in matches]
+    missing = [f for f in REQUIRED if f not in matches]
+    unused = [c for c in columns if c not in matches]
 
-        return MappingResult(matches, missing, unused)
+    return MappingResult(matches, missing, unused)
