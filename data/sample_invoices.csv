@@ -1,0 +1,6 @@
+Invoice No,Supplier,Bill Date,Item,Qty,Rate
+INV-101,Acme Ltd,01/11/2026,Paper,10,50.00
+INV-101,Acme Ltd,01/11/2026,Pens,5,20.00
+INV-102,Acme Ltd,05/11/2026,Ink,2,300.00
+INV-201,Beta Traders,03/11/2026,Chairs,4,2500.00
+INV-202,Beta Traders,12/11/2026,Desk,1,8500.00
