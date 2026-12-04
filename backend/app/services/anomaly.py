@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 
 from app.models import AnomalyAlert, Invoice, InvoiceItem
 
+TOLERANCE = Decimal("0.01")
+
 def _alert(invoice: Invoice, rule: str, severity: str, message: str) -> AnomalyAlert:
     return AnomalyAlert(invoice_id=invoice.id, rule=rule, severity=severity, message=message[:255])
 

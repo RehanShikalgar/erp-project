@@ -1,0 +1,4 @@
+Invoice No,Supplier,Bill Date,Item,Qty,Rate,Grand Total
+INV-301,Acme Ltd,10/11/2026,Paper,10,50.00,600.00
+INV-301,Acme Ltd,10/11/2026,Pens,5,10.00,600.00
+INV-101,Acme Ltd,15/11/2026,Paper,1,50.00,50.00

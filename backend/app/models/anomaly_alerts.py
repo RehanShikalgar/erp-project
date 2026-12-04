@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
 
-class anomalyAlert(Base):
+class AnomalyAlert(Base):
     __tablename__ = "anomaly_alerts"
 
     id: Mapped[int] = mapped_column(primary_key=True)

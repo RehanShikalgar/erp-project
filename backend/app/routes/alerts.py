@@ -11,7 +11,7 @@ from app.schemas.alerts import AlertOut
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 
-router.get("", response_model = list[AlertOut])
+@router.get("", response_model = list[AlertOut])
 def list_alerts(
     reviewed: bool | None = None,
     db: Session = Depends(get_db),
