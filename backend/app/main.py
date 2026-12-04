@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
-from app.routes import auth, invoices
+from app.routes import alerts, auth, invoices
 
 app = FastAPI(title="Invoice ERP")
 app.add_middleware(
@@ -14,6 +14,7 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(invoices.router)
+app.include_router(alerts.router)
 
 
 @app.get("/")
