@@ -56,6 +56,6 @@ def map_columns(columns: list[str]) -> MappingResult:
         used.add(c)
 
     missing = [f for f in REQUIRED if f not in matches]
-    unused = [c for c in columns if c not in matches]
+    unused = [c for c in columns if c not in used]
 
     return MappingResult(matches, missing, unused)
