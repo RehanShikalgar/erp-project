@@ -40,21 +40,22 @@ def make_invoices(vendors: list[dict]) -> tuple[list[dict], list[dict]]:
                 for _ in range(random.randint(1, 5))
             ]
             roll = random.random()
-            kind = None
+            kind, multiplier = None, None
             if roll < 0.03:
                 kind = "amount_outlier"
+                multiplier = round(random.uniform(1.5, 12), 2)
                 line = random.choice(items)
-                line[2] = round(line[2] * random.uniform(6, 12), 2)
+                line[2] = round(line[2] * multiplier, 2)
             total = round(sum(q * p for _, q, p in items), 2)
             if 0.03 <= roll < 0.06:
                 kind = "total_mismatch"
                 total = round(total * random.uniform(1.05, 1.4), 2)
             inv = {"number": f"{v['prefix']}-{seq:05d}", "vendor": v["name"], "date": when,
-                   "items": items, "total": total, "kind": kind}
+                   "items": items, "total": total, "kind": kind, "multiplier": multiplier}
             invoices.append(inv)
             if 0.06 <= roll < 0.09:
                 dup_date = when + timedelta(days=random.randint(3, 30))
-                duplicates.append({**inv, "date": dup_date, "kind": "duplicate_number"})
+                duplicates.append({**inv, "date": dup_date, "kind": "duplicate_number", "multiplier": None})
     return invoices, duplicates
 
 
@@ -82,10 +83,10 @@ def main() -> None:
     write_invoices(OUT / "invoices_duplicates.csv", duplicates)
     with (OUT / "ground_truth.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["vendor", "invoice_number", "invoice_date", "anomaly_type"])
+        writer.writerow(["vendor", "invoice_number", "invoice_date", "anomaly_type", "multiplier"])
         for inv in invoices + duplicates:
             if inv["kind"]:
-                writer.writerow([inv["vendor"], inv["number"], inv["date"].isoformat(), inv["kind"]])
+                writer.writerow([inv["vendor"], inv["number"], inv["date"].isoformat(), inv["kind"], inv["multiplier"] or ""])
 
     labelled = [i for i in invoices + duplicates if i["kind"]]
     print(f"{len(invoices)} invoices, {len(duplicates)} duplicates, {len(labelled)} labelled anomalies -> {OUT}")
